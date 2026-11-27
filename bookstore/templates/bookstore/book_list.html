@@ -1,0 +1,23 @@
+{% extends 'bookstore/base.html' %}
+{% block title %}All Books{% endblock %}
+{% block content %}
+<h2>All Books</h2>
+{% if books %}
+<table>
+  <tr><th>Title</th><th>Author</th><th>Price</th><th>Actions</th></tr>
+  {% for book in books %}
+  <tr>
+    <td><a href="{% url 'bookstore:book_detail' book.id %}">{{ book.title }}</a></td>
+    <td>{{ book.author }}</td>
+    <td>{{ book.price }}</td>
+    <td>
+      <a href="{% url 'bookstore:book_update' book.id %}">Update</a> |
+      <a class="danger" href="{% url 'bookstore:book_delete' book.id %}">Delete</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No books available. Add some from <a href="/admin/bookstore/book/add/">the admin site</a>.</p>
+{% endif %}
+{% endblock %}

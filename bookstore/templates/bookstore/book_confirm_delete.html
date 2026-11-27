@@ -1,0 +1,11 @@
+{% extends 'bookstore/base.html' %}
+{% block title %}Delete {{ book.title }}{% endblock %}
+{% block content %}
+<h2>Delete book</h2>
+<p>Are you sure you want to delete <strong>{{ book.title }}</strong> by {{ book.author }}?</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" class="danger">Yes, delete</button>
+  <a href="{% url 'bookstore:book_detail' book.id %}">Cancel</a>
+</form>
+{% endblock %}

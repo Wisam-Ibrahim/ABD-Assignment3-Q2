@@ -1,0 +1,15 @@
+{% extends 'bookstore/base.html' %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<h2>{{ book.title }}</h2>
+<p><strong>Author:</strong> {{ book.author }}</p>
+<p><strong>ISBN:</strong> {{ book.isbn|default:"-" }}</p>
+<p><strong>Price:</strong> {{ book.price }}</p>
+<p><strong>Published:</strong> {{ book.published_date|default:"-" }}</p>
+<p><strong>Description:</strong> {{ book.description|default:"-" }}</p>
+<p>
+  <a class="btn" href="{% url 'bookstore:book_update' book.id %}">Update</a>
+  <a class="btn danger" href="{% url 'bookstore:book_delete' book.id %}">Delete</a>
+  <a class="btn" href="{% url 'bookstore:book_list' %}">Back to list</a>
+</p>
+{% endblock %}
